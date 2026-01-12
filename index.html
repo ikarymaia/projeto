@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thaiago - Nosso Amor</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            text-align: center;
+            position: relative;
+            overflow-x: hidden;
+            padding-top: 0;
+        }
+
+        
+        .header-image {
+            width: 100%;  
+            height: 400px;  
+            object-fit: cover;
+            display: block; 
+        }
+
+        header {
+            background: #ff4f81;
+            padding: 20px;
+            color: white;
+            font-size: 2em;
+            font-family: 'Great Vibes', cursive;
+            margin-top: 0; 
+            z-index: 1;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 10px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2em;
+        }
+
+        section {
+            padding: 20px;
+            background: white;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .galeria {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .foto-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .foto-container img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .foto-container img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 10px rgba(255, 79, 129, 0.6);
+        }
+
+        .btn {
+            background: #ff4f81;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #e03e6e;
+        }
+
+        .remover {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 0, 0, 0.8);
+            border: none;
+            color: white;
+            padding: 5px;
+            font-size: 12px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .remover:hover {
+            background: red;
+        }
+
+        @keyframes floating-hearts {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: red;
+            clip-path: polygon(50% 15%, 85% 15%, 100% 35%, 100% 60%, 50% 100%, 0 60%, 0 35%, 15% 15%);
+            opacity: 0.6;
+            animation: floating-hearts 5s linear infinite;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5em;
+            }
+            section {
+                width: 90%;
+            }
+            .galeria {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Imagem no topo da página -->
+    <img src="pixel.jpeg" alt="Imagem decorativa" class="header-image">
+
+    <header>
+        <h1>Thaiago - Nosso Amor</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#historia">Um recadinho pra você</a></li>
+                <li><a href="#momentos">Nossos Momentos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <section id="home">
+        <h2>Bem-vindo ao nosso cantinho!</h2>
+        <p>Benziê & Armandinho - Flor de Outono.</p>
+        <audio controls autoplay loop>
+            <source src="Benziê & Armandinho - Flor de Outono (Letras ⧸⧸ Portuguese Lyrics).mp3" type="audio/mp3">
+            Seu navegador não suporta o elemento de áudio.
+        </audio>
+    </section>
+
+    <section id="historia">
+        <h2>Para o meu amor,</h2>
+        <p>
+            Neste cantinho, quero te dedicar cada palavra, cada lembrança e todo o carinho que sinto por você. A cada dia, você me ensina o que é verdadeiramente o amor, me faz sorrir nos momentos mais simples e transforma minha vida em algo ainda mais especial.
+
+            Você é a razão dos meus melhores momentos, o meu apoio nos dias difíceis e a pessoa com quem quero compartilhar todos os meus sonhos. Cada instante ao seu lado é um presente, e não vejo a hora de continuar escrevendo nossa história juntos.
+
+            Te amo mais do que as palavras podem expressar, e só desejo que nossa jornada continue repleta de amor, risadas e sonhos realizados. 💖
+        </p>
+    </section>
+
+
+
+    <section id="momentos">
+        <h2>Nossos Momentos</h2>
+        <div class="galeria" id="galeria"></div>
+        <input type="file" id="uploadFoto" accept="image/*">
+        <button class="btn" onclick="adicionarFoto()">Adicionar Foto</button>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            carregarFotos();
+            criarCorações();
+        });
+
+
+
+        function carregarFotos() {
+            let galeria = document.getElementById("galeria");
+            let fotos = JSON.parse(localStorage.getItem("fotos")) || [];
+
+            galeria.innerHTML = "";
+            fotos.forEach((src, index) => {
+                let fotoContainer = document.createElement("div");
+                fotoContainer.className = "foto-container";
+
+                let img = document.createElement("img");
+                img.src = src;
+
+                let btnRemover = document.createElement("button");
+                btnRemover.innerText = "X";
+                btnRemover.className = "remover";
+                btnRemover.onclick = () => removerFoto(index);
+
+                fotoContainer.appendChild(img);
+                fotoContainer.appendChild(btnRemover);
+                galeria.appendChild(fotoContainer);
+            });
+        }
+
+
+
+        function adicionarFoto() {
+            let input = document.getElementById("uploadFoto");
+            let file = input.files[0];
+
+            if (file) {
+                let reader = new FileReader();
+                reader.onload = function(event) {
+                    let fotos = JSON.parse(localStorage.getItem("fotos")) || [];
+                    fotos.push(event.target.result);
+                    localStorage.setItem("fotos", JSON.stringify(fotos));
+                    carregarFotos();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+
+
+        function removerFoto(index) {
+            let fotos = JSON.parse(localStorage.getItem("fotos")) || [];
+            fotos.splice(index, 1);
+            localStorage.setItem("fotos", JSON.stringify(fotos));
+            carregarFotos();
+        }
+
+
+        
+        function criarCorações() {
+            for (let i = 0; i < 15; i++) {
+                let heart = document.createElement("div");
+                heart.className = "heart";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }
+            setTimeout(criarCorações, 2000);
+        }
+    </script>
+
+</body>
+</html>
